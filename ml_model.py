@@ -13,8 +13,19 @@ from sklearn.pipeline import Pipeline
 from detector import CATEGORIES
 
 BASE = os.path.dirname(os.path.abspath(__file__))
-DATASET = os.path.join(BASE, "data", "sample_dataset.csv")
-MODEL_PATH = os.path.join(BASE, "models", "dark_pattern_model.joblib")
+
+
+def find_file(name, default_dir=""):
+    """Find a project file whether it sits in the project root or in its usual sub-folder."""
+    for d in ("", "data", "models", "sample_site", ".streamlit"):
+        p = os.path.join(BASE, d, name)
+        if os.path.exists(p):
+            return p
+    return os.path.join(BASE, default_dir, name)
+
+
+DATASET = find_file("sample_dataset.csv", "data")
+MODEL_PATH = find_file("dark_pattern_model.joblib", "models")
 NEG = "No Dark Pattern"
 
 

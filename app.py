@@ -8,14 +8,14 @@ import streamlit as st
 
 from detector import CATEGORIES, RULES, run_detection
 from extractor import ExtractionError, extract_text, fetch_url, read_uploaded_html
-from ml_model import NEG, load_or_train, predict_segments, train
+from ml_model import NEG, find_file, load_or_train, predict_segments, train
 
 st.set_page_config(page_title="Dark Pattern Detection", page_icon="🛡️", layout="wide")
 
 BLUE, PURPLE, CYAN = "#4f8cff", "#8b5cf6", "#22d3ee"
 LEVEL_COLOR = {"Low": "#22c55e", "Medium": "#f59e0b", "High": "#ef4444"}
 PAGES = ["Home", "Website Scanner", "Detection Results", "Risk Analysis", "ML Predictions", "Download Reports", "About"]
-SAMPLE = os.path.join(os.path.dirname(os.path.abspath(__file__)), "sample_site", "sample_dark_pattern_site.html")
+SAMPLE = find_file("sample_dark_pattern_site.html", "sample_site")
 DISCLAIMER = ("Risk scores are **heuristic and illustrative**. They come from keyword rules and simple weights and "
               "require expert and empirical validation before any real-world use.")
 

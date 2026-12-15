@@ -53,7 +53,8 @@ if __name__ == "__main__":
                     t = t.lower()
                 rows.append([t, label, f"{label[:3]}-{i}", "synthetic"])
     random.shuffle(rows)
-    os.makedirs("data", exist_ok=True)
-    with open("data/sample_dataset.csv", "w", newline="", encoding="utf-8") as f:
+    here = os.path.dirname(os.path.abspath(__file__))
+    out = os.path.join(here, "data", "sample_dataset.csv") if os.path.isdir(os.path.join(here, "data")) else os.path.join(here, "sample_dataset.csv")
+    with open(out, "w", newline="", encoding="utf-8") as f:
         wr = csv.writer(f); wr.writerow(["text", "label", "group", "source"]); wr.writerows(rows)
-    print(f"Wrote data/sample_dataset.csv with {len(rows)} synthetic rows")
+    print(f"Wrote {out} with {len(rows)} synthetic rows")

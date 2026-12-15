@@ -32,9 +32,11 @@ streamlit run app.py
 | detector.py | Keyword/regex rules, HTML checks, risk score |
 | ml_model.py | TF-IDF + Logistic Regression training, Joblib save/load, prediction |
 | make_dataset.py | Generates the synthetic sample dataset |
-| data/sample_dataset.csv | Synthetic labelled data (640 rows) |
-| sample_site/ | Test pages (one manipulative, one clean) |
+| sample_dataset.csv (or data/) | Synthetic labelled data (640 rows) |
+| sample_dark_pattern_site.html, clean_site.html | Test pages (one manipulative, one clean); may sit in sample_site/ |
 | run_cli_test.py, test_app.py | Pipeline and UI smoke tests |
+
+Files are located automatically, so the project works whether the data, model and sample pages are in the root folder or in `data/`, `models/` and `sample_site/`.
 
 ## Honest limitations
 - **The dataset is synthetic** (hand-written phrases x wrappers). Reported accuracy (~75% on held-out phrases) is NOT real-world performance.
